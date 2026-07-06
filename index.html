@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arena FPS</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="crosshair"></div>
+
+      <div id="hud">
+        <div id="health-wrap">
+          <div id="health-label">HP</div>
+          <div id="health-bar"><div id="health-fill"></div></div>
+        </div>
+        <div id="wave">Wave 1</div>
+        <div id="score">Score: 0</div>
+      </div>
+
+      <div id="hit-marker"></div>
+      <div id="damage-vignette"></div>
+
+      <div id="menu">
+        <h1>ARENA FPS</h1>
+        <p>WASD move &middot; Mouse look &middot; Click to shoot (unlimited ammo) &middot; Shift to sprint &middot; Space to jump</p>
+        <button id="start-btn">Click to Play</button>
+      </div>
+
+      <div id="gameover">
+        <h1>YOU DIED</h1>
+        <p id="final-stats"></p>
+        <button id="restart-btn">Restart</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

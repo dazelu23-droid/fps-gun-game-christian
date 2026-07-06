@@ -1,0 +1,225 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #eee;
+  user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+canvas {
+  display: block;
+}
+
+/* Crosshair */
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  right: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 10;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+#health-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#health-label {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ff5a5a;
+}
+
+#health-bar {
+  width: 200px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+#health-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ff5a5a, #ff9a3a);
+  transition: width 0.15s ease-out;
+}
+
+#wave, #score {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Hit marker */
+#hit-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+}
+
+#hit-marker.show {
+  opacity: 1;
+  animation: hitflash 0.15s ease-out;
+}
+
+#hit-marker::before,
+#hit-marker::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+}
+
+#hit-marker::before {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+#hit-marker::after {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+@keyframes hitflash {
+  from { transform: scale(1.4); }
+  to { transform: scale(1); }
+}
+
+/* Damage vignette */
+#damage-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+  box-shadow: inset 0 0 0 rgba(255, 0, 0, 0);
+  transition: box-shadow 0.4s ease-out;
+}
+
+#damage-vignette.show {
+  box-shadow: inset 0 0 160px rgba(255, 0, 0, 0.55);
+  transition: box-shadow 0s;
+}
+
+/* Menu / Game over screens */
+#menu, #gameover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: radial-gradient(ellipse at center, rgba(30, 10, 40, 0.85), rgba(0, 0, 0, 0.95));
+  z-index: 20;
+  text-align: center;
+  padding: 20px;
+}
+
+#gameover {
+  display: none;
+}
+
+#menu h1, #gameover h1 {
+  font-size: 56px;
+  letter-spacing: 4px;
+  margin: 0;
+  color: #fff;
+}
+
+#gameover h1 {
+  color: #ff4d4d;
+}
+
+#menu p {
+  max-width: 480px;
+  opacity: 0.8;
+  line-height: 1.6;
+  margin: 0;
+}
+
+#final-stats {
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+button {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 14px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(90deg, #aa3bff, #7a2be0);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(170, 59, 255, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(170, 59, 255, 0.6);
+}
+
+#hud, #crosshair, #hit-marker, #damage-vignette {
+  display: none;
+}
+
+body.playing #hud,
+body.playing #crosshair,
+body.playing #hit-marker,
+body.playing #damage-vignette {
+  display: block;
+}
+
+body.playing #health-wrap {
+  display: flex;
+}
